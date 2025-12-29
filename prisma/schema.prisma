@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model RFQ {
+  id        String   @id @default(cuid())
+  
+  // Category and specs
+  category  String   // "Seals" | "Valves" | "Piping Equipment"
+  description String
+  material  String?
+  size      String?
+  pressureRating String?
+  quantity  String?
+  timeline  String?
+  
+  // Contact info
+  name      String
+  company   String?
+  email     String
+  phone     String?
+  location  String?
+  notes     String?
+  
+  // Status tracking
+  status    String   @default("new") // "new" | "in-progress" | "quoted" | "closed"
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  @@index([status])
+  @@index([createdAt])
+}

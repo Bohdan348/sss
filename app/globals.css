@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --blue-900: #0B1F3A;
+    --blue-700: #114A9F;
+    --blue-100: #EAF2FF;
+    --red-600: #D32F2F;
+    --red-400: #EF5350;
+    --gray-900: #111827;
+    --gray-100: #F3F4F6;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply text-gray-900 bg-white;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section-padding {
+    @apply py-16 lg:py-24;
+  }
+}
